@@ -46,7 +46,40 @@ It brings multiple security assessment tools together in one application, with a
 
 ### Linux / Ubuntu / Debian / Kali Linux
 
-Open a terminal and clone the repository:
+**Option 1 — Install, build, start and test with one command**
+
+Open a terminal and run:
+
+```bash
+git clone https://github.com/laxmanghimirr-svg/SecretLab.git ~/SecretLab && cd ~/SecretLab/SecretLab && bash install.sh --skip-ollama && ./start.sh --background --no-browser && .venv/bin/python -c 'import json,urllib.request; d=json.load(urllib.request.urlopen("http://127.0.0.1:8000/api/v1/health",timeout=10)); print("API:",d.get("status"),"| Connected:",d.get("connected"),"| UI built:",d.get("uiBuilt"))'
+```
+
+This command:
+
+1. Downloads the SecretLab repository.
+2. Installs the required Python dependencies.
+3. Installs the frontend dependencies.
+4. Builds the production frontend.
+5. Starts the FastAPI backend in the background.
+6. Tests the API health endpoint.
+
+If successful, the API should report `ok`, `True` for its connection, and `True` for the frontend build.
+
+Ollama setup is skipped because Ollama is optional. Install and configure it separately if you want local AI features.
+
+**Option 2 — Simple setup command**
+
+Once the `setup-and-start.sh` script is included in the repository, users will also be able to install, build, start and test SecretLab using:
+
+```bash
+git clone https://github.com/laxmanghimirr-svg/SecretLab.git ~/SecretLab && cd ~/SecretLab/SecretLab && chmod +x setup-and-start.sh && ./setup-and-start.sh
+```
+
+The convenience script must be added to the repository before this option is available.
+
+**Manual installation**
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/laxmanghimirr-svg/SecretLab.git ~/SecretLab
@@ -58,19 +91,19 @@ Enter the application folder:
 cd ~/SecretLab/SecretLab
 ```
 
-Run the installer:
+Install dependencies:
 
 ```bash
 ./install.sh
 ```
 
-If you do not want to configure Ollama during installation, use:
+To skip Ollama setup:
 
 ```bash
 ./install.sh --skip-ollama
 ```
 
-After installation, start SecretLab:
+Start SecretLab:
 
 ```bash
 ./start.sh
@@ -135,6 +168,12 @@ Run these commands from the application folder:
 ./start.sh
 ```
 
+**Start in the background**
+
+```bash
+./start.sh --background --no-browser
+```
+
 **Stop SecretLab**
 
 ```bash
@@ -144,6 +183,14 @@ Run these commands from the application folder:
 Application address:
 
 http://127.0.0.1:8000
+
+**Check API health**
+
+```bash
+curl -i http://127.0.0.1:8000/api/v1/health
+```
+
+A successful response should return HTTP 200 and JSON containing `"status":"ok"`.
 
 ## 🗑️ Uninstallation
 
