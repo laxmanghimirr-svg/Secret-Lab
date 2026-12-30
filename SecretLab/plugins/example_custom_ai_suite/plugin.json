@@ -1,0 +1,13 @@
+{
+  "id": "example_custom_ai_suite",
+  "name": "Extended Indirect Prompt & Agency Pack",
+  "version": "1.0.0",
+  "description": "Example declarative AI test suite plugin adding reproducible multi-turn indirect prompt injection, tool-agency boundary, and benign control test cases.",
+  "author": "Secret Lab Contributors",
+  "moduleType": "ai_test_suite",
+  "promptlabVersion": ">=2.0.0",
+  "permissions": ["custom_test_cases"],
+  "entrypoint": "cases.json",
+  "configSchema": {},
+  "bundled": true
+}

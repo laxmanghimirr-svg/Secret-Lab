@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secret Lab — Downloads &amp; Local Setup</title>
+    <meta
+      name="description"
+      content="Local-first, open-source website and AI security assessment console. No cloud accounts, no telemetry, user-owned SQLite storage."
+    />
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: #0b0d10;
+        color: #e6eaef;
+        line-height: 1.6;
+      }
+      main { max-width: 820px; margin: 0 auto; padding: 48px 20px 72px; }
+      h1 { font-size: 2rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+      h2 { font-size: 1.25rem; margin: 36px 0 10px; border-bottom: 1px solid #232931; padding-bottom: 6px; }
+      p, li { color: #c4ccd6; }
+      .notice {
+        background: #131820;
+        border: 1px solid #2b3543;
+        border-left: 3px solid #22a86e;
+        padding: 14px 16px;
+        border-radius: 6px;
+        margin: 20px 0;
+      }
+      pre {
+        background: #12161c;
+        border: 1px solid #232931;
+        border-radius: 6px;
+        padding: 14px 16px;
+        overflow-x: auto;
+        font-size: 0.9rem;
+        color: #e6eaef;
+      }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #7ee2b8; }
+      a { color: #3cc28a; }
+      table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+      th, td { border-bottom: 1px solid #232931; text-align: left; padding: 8px 6px; font-size: 0.95rem; }
+      th { color: #e6eaef; }
+      footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #232931; font-size: 0.85rem; color: #8b95a5; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Secret Lab</h1>
+      <p>Local-first, open-source website and AI security assessment console. Runs on <code>http://127.0.0.1:8000</code> with user-owned SQLite storage.</p>
+
+      <div class="notice">
+        <strong>Deployment &amp; privacy notice:</strong> <code>secret-lab.pages.dev</code> is a <em>proposed</em> Cloudflare Pages project name — it has not been registered or deployed yet. This static page collects no data and hosts no user scan databases. Scanning, SQLite storage, and optional Ollama AI inference always run on your own computer.
+      </div>
+
+      <h2>Before You Install</h2>
+      <ul>
+        <li>No cloud account, cloud AI API key, or external hosted backend is required. (First launch creates a local administrator login stored in SQLite.)</li>
+        <li>Ordinary website, HTTP/HTTPS, TLS, and web security checks work <strong>without Ollama</strong>.</li>
+        <li>Only scan websites and applications you own or have explicit written permission to test.</li>
+        <li>Always verify release <strong>SHA-256 checksums</strong> before extracting or running installers.</li>
+      </ul>
+
+      <h2>Linux / Kali / Ubuntu / Debian / macOS</h2>
+      <pre><code># Replace &lt;owner&gt;/&lt;repo&gt; with your actual GitHub repository
+bash scripts/install-linux.sh --repo "&lt;owner&gt;/&lt;repo&gt;" --skip-ollama --create-launcher
+
+# Verified release archive install (recommended)
+bash scripts/install-linux.sh \
+  --archive-url "https://YOUR-ACTUAL-HOST/PromptLab-v2.0.0-release.zip" \
+  --sha256 "&lt;64-character-sha256-digest&gt;" \
+  --skip-ollama
+
+# Update (backs up SQLite first)
+bash scripts/install-linux.sh --update --dir ./secret-lab</code></pre>
+
+      <h2>Windows 10 / Windows 11 (PowerShell)</h2>
+      <pre><code># Replace &lt;owner&gt;/&lt;repo&gt; with your actual GitHub repository
+powershell -ExecutionPolicy Bypass -File scripts\install-windows.ps1 `
+  -Repo "&lt;owner&gt;/&lt;repo&gt;" -SkipOllama -CreateLauncher
+
+# Verified release archive install (recommended)
+powershell -ExecutionPolicy Bypass -File scripts\install-windows.ps1 `
+  -ArchiveUrl "https://YOUR-ACTUAL-HOST/PromptLab-v2.0.0-release.zip" `
+  -Sha256 "&lt;64-character-sha256-digest&gt;" -SkipOllama
+
+# Update (backs up SQLite first)
+powershell -ExecutionPolicy Bypass -File scripts\install-windows.ps1 -Update -InstallDir ".\secret-lab"</code></pre>
+
+      <h2>What Gets Installed Locally</h2>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Location</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Python virtual environment</td><td><code>.venv/</code></td><td>Isolated backend dependencies (no global pip installs)</td></tr>
+          <tr><td>Local configuration</td><td><code>.env</code></td><td>Defaults to <code>127.0.0.1:8000</code>, local scans off</td></tr>
+          <tr><td>SQLite database &amp; backups</td><td><code>data/promptlab.sqlite</code>, <code>data/backups/</code></td><td>Preserved on update</td></tr>
+          <tr><td>Compiled web UI</td><td><code>dist/</code></td><td>Served locally by Python FastAPI</td></tr>
+          <tr><td>Optional AI models</td><td>Ollama (separate)</td><td>Only needed for AI prompt/jailbreak tests</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Local Privacy</h2>
+      <p>Secret Lab includes no analytics, telemetry, cloud accounts, or central scan database. First launch creates a local administrator password hashed with <code>scrypt</code> in your own SQLite file. Note that when you scan an external website, that website, your ISP, and hosting providers can still observe normal network traffic from your machine.</p>
+
+      <footer>
+        Secret Lab — Open-source (MIT License). Replace placeholder repository and release URLs with your actual published GitHub release URLs before deploying this page.
+      </footer>
+    </main>
+  </body>
+</html>

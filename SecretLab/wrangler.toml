@@ -1,0 +1,11 @@
+# Cloudflare Pages configuration for the proposed project name "secret-lab".
+# This file prepares static frontend hosting ONLY. The domain secret-lab.pages.dev
+# has NOT been registered or deployed by this repository.
+#
+# Core security scanning, SQLite persistence, and optional Ollama AI inference
+# run locally via the Python FastAPI backend (default: http://127.0.0.1:8000).
+# Configure VITE_API_BASE_URL when building for a hosted frontend.
+
+name = "secret-lab"
+compatibility_date = "2026-12-25"
+pages_build_output_dir = "dist"

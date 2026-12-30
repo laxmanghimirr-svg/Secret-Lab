@@ -1,0 +1,13 @@
+{
+  "id": "example_cookie_header_check",
+  "name": "Cross-Origin Isolation Header Check",
+  "version": "1.0.0",
+  "description": "Example read-only scanner plugin checking Cross-Origin-Resource-Policy (CORP) and Cross-Origin-Embedder-Policy (COEP) headers on already-fetched HTTP responses.",
+  "author": "Secret Lab Contributors",
+  "moduleType": "scanner_check",
+  "promptlabVersion": ">=2.0.0",
+  "permissions": ["read_http_response"],
+  "entrypoint": "check.py",
+  "configSchema": {},
+  "bundled": true
+}
