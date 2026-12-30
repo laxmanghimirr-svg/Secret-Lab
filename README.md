@@ -46,16 +46,16 @@ It brings multiple security assessment tools together in one application, with a
 
 ### Linux / Ubuntu / Debian / Kali Linux
 
-Open a terminal and run:
+Open a terminal and clone the repository:
 
 ```bash
 git clone https://github.com/laxmanghimirr-svg/SecretLab.git ~/SecretLab
 ```
 
-Enter the actual application folder:
+Enter the application folder:
 
 ```bash
-cd ~/SecretLab/SecretLab-v2.2.0-GitHub-Ready/SecretLab-GitHub-Ready
+cd ~/SecretLab/SecretLab
 ```
 
 Run the installer:
@@ -84,7 +84,7 @@ Open SecretLab in your browser:
 
 1. Install Python 3.10 or newer and Git.
 2. Clone the SecretLab repository.
-3. Open the `SecretLab-v2.2.0-GitHub-Ready/SecretLab-GitHub-Ready` application folder.
+3. Open the `SecretLab` application folder inside the cloned repository.
 4. Follow the Windows installation instructions provided with the project, if available.
 
 Windows installation and execution should be verified before being advertised as fully supported.
@@ -150,7 +150,7 @@ http://127.0.0.1:8000
 First, stop SecretLab:
 
 ```bash
-cd ~/SecretLab/SecretLab-v2.2.0-GitHub-Ready/SecretLab-GitHub-Ready
+cd ~/SecretLab/SecretLab
 ./stop.sh
 ```
 
